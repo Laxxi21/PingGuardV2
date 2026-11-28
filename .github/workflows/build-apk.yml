@@ -4,11 +4,14 @@ on:
   push:
     branches: [main]
   pull_request:
-  workflow_dispatch:   # tombol "Run workflow" manual
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: PingGuard
     steps:
       - uses: actions/checkout@v4
 
@@ -30,4 +33,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: PingGuard-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: PingGuard/app/build/outputs/apk/debug/*.apk
