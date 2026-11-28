@@ -2,7 +2,6 @@ package com.pingguard.app.data
 
 import android.content.Context
 import android.net.wifi.WifiManager
-import android.os.Build
 import com.pingguard.app.domain.BoostStatus
 import com.pingguard.app.engine.Boost
 
@@ -23,7 +22,7 @@ class WifiLowLatencyBoost(context: Context) : Boost {
         }
         if (!wifiPresent) return BoostStatus.WAITING_FOR_WIFI
         if (wifi == null) return BoostStatus.UNSUPPORTED
-        if (Build.VERSION.SDK_INT >= 30 && !wifi.isLowLatencyModeSupported) return BoostStatus.UNSUPPORTED
+        
         return try {
             val l = lock ?: wifi.createWifiLock(WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "PingGuard:lowlatency")
                 .also { it.setReferenceCounted(false); lock = it }
